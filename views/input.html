@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADMIN Kobral EndsPoints</title>
+</head>
+
+<body style="color: silver; background-color: bisque; text-align: center; justify-content: center;">
+    <div id="loginKobral" style="display: flex; flex-direction: column; align-items: center;">
+        <form id="loginFormKobral">
+        </form>
+    </div>
+    <!-- <div>
+        <h1 style="background-color: blue; color: black; ">Input Expedientes</h1>
+        <h2>Formulario Crear Expediente dinamico</h2>
+        <div>
+            <div style="margin-bottom: 1rem;">
+                <label for="tipoExpediente">Tipo Expediente:</label>
+                <select name="tipoExpedienteId" id="tipoExpedienteId">
+                    <option value="default">---Select Type----</option>
+                </select>
+            </div>
+            <form id="crearExpedienteNoSafe" style="background-color: crimson;">
+
+            </form>
+
+        </div> -->
+    <h2 style="color: red;">HtmL para subir archivos en el Node Srver KobralAPI_SASS</h2>
+    <!-- <div style="justify-items: left; width: 300rem;">
+             <form action="http://127.0.0.1:3000/api/upload_archivo" method="POST" enctype="multipart/form-data" 
+            <form id="upload"
+                style="justify-content: left;background-color: cornflowerblue; height: 10rem; max-width: 300rem; display: flex; flex-direction: column; gap: 1rem;">
+                <div>
+                    <label for="idExp">Expediente Id: </label>
+                    <input type="text" name="idExp" id="idExp">
+                </div>
+                <div>
+                    <label for="nombreArchivo">Nombre Archivo:</label>
+                    <input type="text" name="nombreArchivo" id="nombreArchivo">
+                </div>
+                <div>
+                    <label for="descripcionArchivos">Descripcion Archivo:</label>
+                    <input type="text" name="descripcionArchivo" id="descripcionArchivo">
+                </div>
+                <div>
+                    <input type="hidden" name="_id" id="idExpediente">
+                </div>
+                <div>
+                    <input type="file" name="archivo" id="archivo" style="background-color: black; color: whitesmoke;">
+                    <button type="submit" style="background-color: blanchedalmond; color: greenyellow;">Upload</button>
+                </div>
+
+            </form>
+        </div> -->
+    <div style="
+        display: inline;">
+        <button id="btnCrearExpediente" style="background-color: black; 
+                color: antiquewhite; 
+                border-style: solid; border-style: solid; border-color: blue; border-width: 5px;
+                padding: 0.5rem;
+                margin-right: 5em;">
+            Crear Expediente</button>
+        <button id="download_folder_lnx" style="background-color: black; 
+                color: antiquewhite; 
+                border-style: solid; border-style: solid; border-color: blue; border-width: 5px;
+                padding: 0.5rem;
+                margin-right: 5em;">
+            PENDING FOR ACTIONS ASSIGNATION</button>
+        <button id="read_file" style="margin-left: 5rem;
+                 background-color: black; color: whitesmoke;">Get Expediente</button>
+    </div>
+    <!--Creamos un modal donde veremos el archivo -->
+    <div id="ventanaModal" style="display: none;">
+        <!-- <div>
+            <span id="btnCerrarOLD" style="font-size: 50px;"> 🏴‍☠️ CERRAR 🏴‍☠️ </span>
+            <iframe id="visorModal" width="100%" height="500px"></iframe>
+        </div> -->
+    </div>
+    <div style="display:flex; gap: 5rem;">
+        <div id="divExpedientes"
+            style="background-color: blueviolet; color: black; text-align: center; box-sizing: border-box;">
+            <h1>Lista Expedientes</h1>
+        </div>
+        <!-- <div
+                style="box-sizing: border-box;  color: silver; background-color: lavenderblush; height: auto;width: 50rem; text-align: center; ">
+                <h1>Lista Archivos</h1>
+                <ol style="color: black; list-style: none; " id="expedientes"> </ol>
+            </div> -->
+    </div>
+    </div>
+    <script type="module" src="./js/app.js"></script>
+    <!-- <script>
+               //Boton UPLOAD
+        let formDataHTML = document.getElementById('upload');
+        formDataHTML.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            //leemos el form data
+            var formulario = new FormData(formDataHTML);
+            //const token = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhZG1pbjlAbWFpbC5jb20iLCJpYXQiOjE3ODk5NTkxOTUsImV4cCI6MTc5MDA0NTU5NX0.O-tSpv5oQdDyX_Z6dpj6B_tr7XJFLJl5u4NT9kk66ms';
+            var archivos = Object.fromEntries(formulario.entries());
+            //return console.log(formulario.entries());
+            //generamos la peticion
+            let request = await fetch(`http://127.0.0.1:3000/api/upload_archivo`, {
+                method: 'POST',
+                headers: {
+                    'Authorization': `Bearer ${token}`,
+                    //'Content-Type': 'application/json'
+                },
+                body: formulario//JSON.stringify(archivos)
+            });
+            let errorMessage = await request.json();
+
+            if (errorMessage.message === 'El token ha expirado') {
+                alert('Token expiro');
+                throw new Error(`${"Vuele a intentarlo"}`);
+            } else if (!request.ok) {
+                console.log(formulario);
+                alert('Error al subir el archivo');
+                throw new Error(`Error en la subida: ${request.statusText}`);
+            } else {
+                alert('Uploading Completed');
+            }
+        });
+
+        //Boton Leer Archivo
+        let botonLeer = document.getElementById('read_file');
+        let iframe = document.getElementById('visorModal');
+        var ventanaModal = document.getElementById('ventanaModal');
+        // const token = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhZG1pbjlAbWFpbC5jb20iLCJpYXQiOjE3ODk5NTkxOTUsImV4cCI6MTc5MDA0NTU5NX0.O-tSpv5oQdDyX_Z6dpj6B_tr7XJFLJl5u4NT9kk66ms';
+        botonLeer.addEventListener('click', async (e) => {
+            if (!archivoSeleccionado) alert('Debes Seleccionar al menos un Archivo'), console.error('Debes Seleccionar al menos un Archivo');
+            console.log(archivoSeleccionado);
+            const res = await fetch(`http://127.0.0.1:3000/api/admin/leer_archivos`, {
+                method: 'POST',
+                headers: {
+                    'Authorization': `Bearer ${token}`,
+                    'Content-Type': 'application/json'
+
+                },
+                body: JSON.stringify(archivoSeleccionado)
+            });
+            const archivo = await res.blob();
+            const url3 = URL.createObjectURL(archivo);
+            //return console.log(url3);
+            iframe.src = url3;
+            //iframe.type = archivo.type;
+            ventanaModal.style.display = 'block';
+            // //a.download = 'archivos.rar';
+            // document.body.appendChild(a);
+            // a.click();
+            // //Limpiamos el DOM y la Memoria
+            // a.remove();
+            // window.URL.revokeObjectURL(url3);
+        });
+        var cerrarBotonModal = document.getElementById('btnCerrar');
+        let url3;
+        cerrarBotonModal.addEventListener('click', () => {
+            ventanaModal.style.display = 'none';
+            iframe.src = '';
+            if (url3) {
+                URL.revokeObjectURL(url3);
+            }
+        });
+
+    </script> -->
+    <!-- <script src="./listandoExpedientes.js"></script>
+    <script src="./cargandoSelect.js"></script>
+    <script src="./loginFormCreation.js"></script>
+    <script src="./loginFormWorkFlow.js"></script>
+    <script src="./creandoExpediente.js"></script>
+    <script src="./ventanaModal.js"></script>
+    <script src="./formCrearExpediente.js"></script>
+    <script src="./formCrearExpedienteWorkflow.js"></script>
+    <script src="./btnEliminarExpediente.js"></script> -->
+
+</body>
+
+</html>
