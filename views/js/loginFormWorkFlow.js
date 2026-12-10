@@ -21,7 +21,7 @@ export function loginKobral() {
     inputEmail.addEventListener('blur', validar);
 }
 
-//funciones
+////funciones
 async function loginKobralEvent(e) {
     e.preventDefault();
     //capturamos los datos del form
@@ -31,14 +31,14 @@ async function loginKobralEvent(e) {
     //console.log(debuggingFormData);
     //console.log(inputEmail);
     //Creamos la peticion
-    const request = await fetch('http://127.0.0.1:3000/auth/login', {
+    const request = await fetch('http://100.71.241.90:3000/auth/login', {
         method: 'POST',
         headers: {
             'Content-type': 'application/json'
         },
         body: JSON.stringify(debuggingFormData)
     });
-    //console.log(inputEmail.textContent);
+    return console.log(respuesta);
     const respuesta = await request.json();
     //return console.log(respuesta);
     if (!request.ok || request.status === 400) {
