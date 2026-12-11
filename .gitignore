@@ -1,0 +1,52 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.pnpm-debug.log*
+
+# Dependencias (siempre hay que ignorarlas)
+node_modules/
+.pnp
+.pnp.js
+
+# Archivos de entorno (¡NUNCA subas estos archivos!)
+.env
+.env.*
+!.env.example
+!.env.test
+
+# Directorios de compilación (si usas TypeScript o Babel)
+dist/
+build/
+out/
+# Si tu compilado va a otra carpeta, ponla aquí
+
+# Directorios de pruebas y cobertura
+coverage/
+.nyc_output/
+
+# Archivos de sistema y de editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Archivos temporales y de caché
+tmp/
+temp/
+*.tmp
+.cache/
+
+# Archivos de subida de usuarios (si tu app recibe archivos)
+# uploads/
+
+# Archivos de base de datos locales (si usas SQLite)
+*.db
+*.sqlite
+*.sqlite3
